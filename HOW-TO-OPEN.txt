@@ -1,0 +1,78 @@
+Chat Export Viewer - how to open
+================================
+
+What it is
+- View your exported WhatsApp group chats locally, like in the app: chat list, bubbles,
+  photos, stickers, videos, voice notes and PDFs, search across all chats, filters by
+  date / person / media type, and chat stats. Nothing is uploaded.
+- v1 supports WhatsApp chat exports: .zip files (with media), unzipped export folders,
+  and standalone .txt exports.
+- One file: chat-export-viewer.html. No install, no internet, no server.
+- Your chats are read only inside the browser on your device. Nothing is uploaded.
+  The page has a built-in security rule that blocks it from contacting the internet.
+- It never changes, moves or deletes your export files. "Remove from viewer" only
+  removes the copy the viewer keeps in the browser.
+
+Getting the exports from WhatsApp
+- In WhatsApp: open the group > menu (3 dots) > More > Export chat > Include media.
+  Each group gives one .zip file ("WhatsApp Chat with <group>.zip"). Keep them in one folder.
+
+----------------------------------------------------------------
+COMPUTER (Chrome or Edge) - tested, most reliable
+----------------------------------------------------------------
+1. Put chat-export-viewer.html in (or next to) your exports folder.
+2. Double-click it so it opens in Chrome or Edge.
+3. Tap "Choose .zip / .txt files" and pick one or many .zip files,
+   or "Choose a folder" / "Open export folder" to load a whole folder
+   (it also looks inside sub-folders and unzipped export folders).
+4. Chats are saved in the browser, so next time they are already there.
+   Use the + button to add more groups later.
+You can also drag .zip files or folders onto the page.
+Firefox: works with "Choose .zip / .txt files" and "Choose a folder"; it has no
+"Open export folder" button. Safari on Mac: "Choose .zip / .txt files" works.
+
+----------------------------------------------------------------
+ANDROID PHONE (Chrome)
+----------------------------------------------------------------
+1. Copy chat-export-viewer.html onto the phone (for example into Download).
+2. Open your Files app, tap chat-export-viewer.html and choose to open it with Chrome
+   (not "HTML Viewer", which doesn't run the page).
+3. Tap "Choose .zip / .txt files" and select your exported WhatsApp .zip files.
+   If the .zip files look greyed out, tap ".zip files greyed out? Choose any file instead".
+4. Tap a group to open it; use the back arrow (or the phone's Back button) to return.
+Note: when Chrome opens a file from the phone's storage, it may not let the page save
+chats. If you see the yellow "won't let the page save chats" note, the viewer still works,
+but you'll need to pick the .zip files again each time you open it.
+(The layout, zip reading, media, search, filters and saving were tested in a Pixel 7
+phone simulation in Chrome. Opening the file from the Android Files app was not tested
+on a real phone.)
+
+----------------------------------------------------------------
+iPHONE (Safari)
+----------------------------------------------------------------
+- The viewer itself works in Safari on iPhone-sized screens: picking .zip files,
+  photos, stickers, videos, PDFs, search, filters and saving were tested in an
+  iPhone 13 simulation (WebKit).
+- BUT iPhone Safari can't really open an .html file saved in the Files app (Files only
+  shows a preview). So on iPhone the page has to be opened from a web address:
+    a) From a computer on the same Wi-Fi: open a terminal in the folder that has
+       chat-export-viewer.html and run:   python3 -m http.server 8000
+       Then on the iPhone open Safari at  http://<computer's-IP>:8000/chat-export-viewer.html
+       and tap "Choose .zip / .txt files" to pick the zips from the iPhone's Files.
+       The chats are still read on the iPhone only; the computer just delivers the page.
+    b) Or put the html file on any private web page you control (it contains no chats).
+- Voice notes (.opus): older iPhones/Safari versions can't play them. The viewer then
+  shows "Save" so you can open the voice note in another app.
+- iPhone may delete saved website data if the phone is low on storage or the site isn't
+  used for a few weeks. Your original .zip files are not affected; just add them again.
+
+----------------------------------------------------------------
+Using it
+----------------------------------------------------------------
+- Search box at the top of the chat list: searches group names AND all messages.
+- In a chat: magnifier = search this chat (up/down arrows jump between matches),
+  calendar = jump to a date, 3 dots = filters (date range, sender, photo/sticker/
+  video/voice/document/text), stats, "Who is me?", remove from viewer.
+- Tap a sender's name > "This is me" to show your messages on the right in green.
+- Tap a photo to view it full screen. Tap a PDF to open it.
+- 3 dots on the chat list: stats for all chats, manage storage, light/dark theme.

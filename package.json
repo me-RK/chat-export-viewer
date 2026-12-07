@@ -1,0 +1,15 @@
+{
+  "name": "chat-export-viewer",
+  "version": "1.0.0",
+  "description": "View exported WhatsApp chats (.zip / .txt with media) locally in your browser. Search, filters, stats. Nothing is uploaded.",
+  "private": true,
+  "license": "MIT",
+  "author": "Rithik Krisna M (https://github.com/me-RK)",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "node tests/parser.test.js"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2"
+  }
+}
