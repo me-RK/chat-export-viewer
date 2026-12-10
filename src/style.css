@@ -156,6 +156,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 #toast.on{display:block}
 #banner{display:none;background:#7a5b00;color:#fff;font-size:13px;padding:8px 14px}
 #banner.on{display:block}
+#installBar{display:none;align-items:center;gap:8px;background:var(--head);border-bottom:1px solid var(--line);font-size:13px;padding:6px 6px 6px 14px}
+#installBar.on{display:flex}
+#installBar span{flex:1;min-width:0}
+#installBar .btn{min-height:36px;padding:6px 14px}
 .suggest{background:var(--head);padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .suggest span{flex:1;min-width:160px}
 .hidden{display:none!important}

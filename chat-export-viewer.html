@@ -1,12 +1,18 @@
 <!doctype html>
-<!-- Chat Export Viewer v1.0.0 - view exported WhatsApp chats locally in your browser. MIT License (c) 2026 Rithik Krisna M. Includes fflate (MIT). -->
+<!-- Chat Export Viewer v1.1.0 - view exported WhatsApp chats locally in your browser. MIT License (c) 2026 Rithik Krisna M. Includes fflate (MIT). -->
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; object-src blob:; frame-src blob:; connect-src blob: data:; font-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; object-src blob:; frame-src blob:; connect-src blob: data:; font-src data:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#202c33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="color-scheme" content="dark light">
 <title>Chat Export Viewer – view WhatsApp chat exports offline</title>
 <meta name="description" content="Chat Export Viewer: view exported WhatsApp group chats (.zip / .txt with media) locally in your browser. Search, filters, stats. Nothing is uploaded.">
@@ -171,6 +177,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 #toast.on{display:block}
 #banner{display:none;background:#7a5b00;color:#fff;font-size:13px;padding:8px 14px}
 #banner.on{display:block}
+#installBar{display:none;align-items:center;gap:8px;background:var(--head);border-bottom:1px solid var(--line);font-size:13px;padding:6px 6px 6px 14px}
+#installBar.on{display:flex}
+#installBar span{flex:1;min-width:0}
+#installBar .btn{min-height:36px;padding:6px 14px}
 .suggest{background:var(--head);padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .suggest span{flex:1;min-width:160px}
 .hidden{display:none!important}
@@ -205,6 +215,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       <button class="ib" id="listMenu" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
     </header>
     <div id="banner"></div>
+    <div id="installBar"><span id="installTxt"></span><button class="btn sm" id="installBtn">Install</button><button class="ib" id="installX" aria-label="Dismiss" title="Dismiss"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="srch" id="gsWrap"><input id="gs" type="search" placeholder="Search groups and all messages" autocomplete="off" enterkeyhint="search"></div>
     <div id="groups"></div>
   </aside>
@@ -1172,6 +1183,47 @@ window.addEventListener('pagehide', revokeUrls);
   window.__waReady = true;
 })();
 window.__wa = { S: S, DB: DB, ingest: ingest, worker: function () { return { used: !!worker, failed: workerFailed }; } };
+})();
+
+</script>
+<script>
+/* Install-as-app support. Runs only on http(s) (e.g. GitHub Pages); the downloaded single file opened from disk (file://) is unchanged. */
+(function () {
+  'use strict';
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'cev-install-dismissed';
+  var bar = document.getElementById('installBar'), txt = document.getElementById('installTxt');
+  var btn = document.getElementById('installBtn'), x = document.getElementById('installX');
+  var deferred = null;
+  function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function hide(remember) { if (bar) bar.classList.remove('on'); if (remember) { try { localStorage.setItem(KEY, '1'); } catch (e) {} } }
+  function show(msg, withBtn) { if (!bar || dismissed()) return; txt.textContent = msg; btn.style.display = withBtn ? '' : 'none'; bar.classList.add('on'); }
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* offline install is optional */ });
+    });
+  }
+  if (standalone) return;
+
+  window.addEventListener('beforeinstallprompt', function (e) { // Android Chrome, desktop Chrome / Edge
+    e.preventDefault(); deferred = e;
+    show('Install Chat Export Viewer as an app. It then works offline.', true);
+  });
+  window.addEventListener('appinstalled', function () { deferred = null; hide(false); });
+  if (btn) btn.addEventListener('click', function () {
+    if (!deferred) return;
+    var p = deferred; deferred = null; hide(false);
+    p.prompt(); if (p.userChoice) p.userChoice.then(function (c) { if (c && c.outcome === 'dismissed') hide(true); });
+  });
+  if (x) x.addEventListener('click', function () { hide(true); });
+
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua)) {
+    show('To install: tap the Share button, then “Add to Home Screen”.', false);
+  }
 })();
 
 </script>

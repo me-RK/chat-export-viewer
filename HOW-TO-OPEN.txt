@@ -18,6 +18,17 @@ Getting the exports from WhatsApp
   Each group gives one .zip file ("WhatsApp Chat with <group>.zip"). Keep them in one folder.
 
 ----------------------------------------------------------------
+INSTALL AS AN APP (optional, from the web address)
+----------------------------------------------------------------
+Open https://me-rk.github.io/chat-export-viewer/ once, then:
+- Android Chrome: menu (3 dots) > Install app / Add to Home screen.
+- iPhone Safari: Share > Add to Home Screen.
+- Computer Chrome/Edge: install icon at the right end of the address bar.
+It then opens like an app and works offline. Only the app files are saved for offline
+use, never your chats. On iPhone the installed app has its own storage, so add your
+.zip files again there.
+
+----------------------------------------------------------------
 COMPUTER (Chrome or Edge) - tested, most reliable
 ----------------------------------------------------------------
 1. Put chat-export-viewer.html in (or next to) your exports folder.

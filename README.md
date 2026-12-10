@@ -4,10 +4,11 @@
 
 **View your exported WhatsApp chats like in the app – offline, in your browser, nothing uploaded.**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](#-version-history)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](#-version-history)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![HTML5](https://img.shields.io/badge/HTML5-single%20file-orange.svg)](chat-export-viewer.html)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-yellow.svg)](src/)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8.svg)](#-install-as-an-app)
 [![Offline](https://img.shields.io/badge/works-offline-brightgreen.svg)](#-privacy--security)
 [![No Upload](https://img.shields.io/badge/uploads-none-brightgreen.svg)](PRIVACY.md)
 [![Mobile](https://img.shields.io/badge/mobile-friendly-brightgreen.svg)](#-getting-started)
@@ -143,6 +144,23 @@ See [HOW-TO-OPEN.txt](HOW-TO-OPEN.txt) for the same steps in plain text.
 
 ---
 
+## 📲 Install as an app
+
+Open the live app at **[me-rk.github.io/chat-export-viewer](https://me-rk.github.io/chat-export-viewer/)** once, and you can install it like a normal app. After that it opens from your home screen or app list and **works offline**.
+
+| Device | How to install |
+|---|---|
+| **Android (Chrome)** | Menu **⋮** → **Install app** (or **Add to Home screen**). You may also see an **Install** button inside the viewer. |
+| **iPhone / iPad (Safari)** | Tap **Share** → **Add to Home Screen**. (Only Safari shows this option.) |
+| **Desktop (Chrome / Edge)** | Click the **install icon** at the right end of the address bar, or menu → **Install Chat Export Viewer**. |
+
+- Only the app itself (the page and its icons) is saved for offline use. **Your chats are never uploaded or put in that cache.**
+- Chats you add stay in this device's browser storage, as before. On iPhone, the installed app has its **own** storage, so add your `.zip` files again there.
+- The downloaded `chat-export-viewer.html` still works as a single file from your computer. The install option only appears on the web address.
+- New versions arrive the next time you open the app while online.
+
+---
+
 ## 🖥️ Compatibility
 
 | Browser | Status |
@@ -164,6 +182,7 @@ Opened from a local file (`file://`) or from a local web server – both work in
 - **Your files are never changed.** The viewer only reads them.
 - **Remove from viewer** deletes only the copy saved in your browser (IndexedDB). Your `.zip` files stay as they are.
 - Saved chats stay on this device, in this browser. Clearing site data removes them.
+- **Installed / offline mode** (web address only): a small service worker saves just the app's own files (HTML, icons, manifest) so it can open offline. It never sees or stores your chats, and it makes no other network requests.
 
 More detail: [PRIVACY.md](PRIVACY.md) · Safe-use tips: [GUIDELINES.md](GUIDELINES.md)
 
@@ -205,8 +224,12 @@ More detail: [PRIVACY.md](PRIVACY.md) · Safe-use tips: [GUIDELINES.md](GUIDELIN
 
 ```
 chat-export-viewer.html   ← the app (built file, ready to use)
-src/                      ← source: parser.js, formats.js, zip.js, app.js, style.css, body.html
-tools/build.py            ← inlines src/ + fflate into chat-export-viewer.html
+index.html                ← identical copy, served by GitHub Pages
+manifest.webmanifest      ← install-as-app info (name, icons, colours)
+sw.js                     ← service worker: offline copy of the app files only
+icons/                    ← app icons (made with tools/make_icons.py)
+src/                      ← source: parser.js, formats.js, zip.js, app.js, pwa.js, style.css, body.html
+tools/build.py            ← inlines src/ + fflate into chat-export-viewer.html and index.html
 tests/parser.test.js      ← parser tests (synthetic data only)
 examples/                 ← made-up demo exports
 docs/screenshots/         ← screenshots of the demo exports
@@ -217,7 +240,8 @@ Build and test:
 ```bash
 npm install          # fetches fflate (dev only)
 npm test             # parser tests
-npm run build        # rebuilds chat-export-viewer.html
+npm run build        # rebuilds chat-export-viewer.html and index.html
+# Releasing: bump VERSION in tools/build.py AND sw.js (the build checks they match)
 ```
 
 ---
@@ -245,6 +269,15 @@ WhatsApp is a trademark of WhatsApp LLC / Meta Platforms, Inc. It is used here o
 **Rithik Krisna M** ([@me-RK](https://github.com/me-RK))
 
 ## 📜 Version History
+
+- **v1.1.0** (2026):
+  ```
+  📲 Installable web app (PWA): Add to Home Screen / Install app on Android, iPhone and desktop
+  📴 Works offline after the first visit (only the app files are cached, never your chats)
+  🔔 Small dismissible "Install" hint inside the viewer
+  🖼️ New app icons
+  📄 The single downloadable file still works from disk as before
+  ```
 
 - **v1.0.0** (2026):
   ```
