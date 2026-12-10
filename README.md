@@ -12,6 +12,9 @@
 [![No Upload](https://img.shields.io/badge/uploads-none-brightgreen.svg)](PRIVACY.md)
 [![Mobile](https://img.shields.io/badge/mobile-friendly-brightgreen.svg)](#-getting-started)
 [![Supports](https://img.shields.io/badge/v1-WhatsApp%20exports-25D366.svg)](#-supported-exports)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-25D366?style=for-the-badge)](https://me-rk.github.io/chat-export-viewer/)
+
+**🚀 [Open Chat Export Viewer online](https://me-rk.github.io/chat-export-viewer/)** – works on phone and computer. Your chats still stay on your device.
 
 <img src="docs/screenshots/phone-chat-list.png" alt="Chat Export Viewer chat list on a phone" width="230">&nbsp;
 <img src="docs/screenshots/phone-chat.png" alt="An exported WhatsApp group chat shown as chat bubbles" width="230">&nbsp;
