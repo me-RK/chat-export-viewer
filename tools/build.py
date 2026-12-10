@@ -5,7 +5,7 @@ Usage:  npm install   (fetches fflate once)   then   python3 tools/build.py
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 
 def rd(p):
     return p.read_text(encoding='utf-8')
@@ -35,6 +35,22 @@ html = f'''<!doctype html>
 <meta name="description" content="Chat Export Viewer: view exported WhatsApp group chats (.zip / .txt with media) locally in your browser. Search, filters, stats. Nothing is uploaded.">
 <meta name="application-name" content="Chat Export Viewer">
 <meta name="apple-mobile-web-app-title" content="Chat Export Viewer">
+<link rel="canonical" href="https://me-rk.github.io/chat-export-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat Export Viewer">
+<meta property="og:title" content="Chat Export Viewer – view WhatsApp chat exports offline">
+<meta property="og:description" content="View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta property="og:url" content="https://me-rk.github.io/chat-export-viewer/">
+<meta property="og:image" content="https://me-rk.github.io/chat-export-viewer/docs/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chat Export Viewer logo with the text: View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chat Export Viewer – view WhatsApp chat exports offline">
+<meta name="twitter:description" content="View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta name="twitter:image" content="https://me-rk.github.io/chat-export-viewer/docs/og-image.png">
+<meta name="twitter:image:alt" content="Chat Export Viewer logo with the text: View WhatsApp chat exports offline. Nothing is uploaded.">
 <style>
 {rd(SRC / 'style.css')}
 </style>

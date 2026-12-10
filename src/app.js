@@ -508,7 +508,9 @@ $('listMenu').addEventListener('click', function () {
     ['📊', 'Stats for all chats', allStats],
     ['🗄️', 'Manage stored chats', manageSheet],
     ['🌓', 'Switch light / dark', function () { toggleTheme(); closeSheet(); }],
-    ['🔒', 'Privacy & help', aboutSheet]
+    ['🔒', 'Privacy & help', aboutSheet],
+    ['📤', 'Share this app', shareApp],
+    ['ℹ️', 'About', aboutAppSheet]
   ]);
 });
 $('chatMenu').addEventListener('click', function () {
@@ -667,6 +669,57 @@ function aboutSheet() {
 }
 function toggleTheme() { var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; try { localStorage.setItem('cev-theme', t); } catch (e) {} document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f0f2f5' : '#202c33'; }
 try { if (localStorage.getItem('cev-theme') === 'light') toggleTheme(); } catch (e) {}
+
+
+/* ---------- about + share this app (no chat data is ever shared) ---------- */
+var APP_VERSION = '1.2.0';
+var PUBLIC_URL = 'https://me-rk.github.io/chat-export-viewer/';
+var REPO_URL = 'https://github.com/me-RK/chat-export-viewer';
+function xlink(href, text) { return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'; }
+function aboutAppSheet() {
+  openSheet('About',
+    '<div class="about"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></div>' +
+    '<h4>Chat Export Viewer</h4><div class="ver">Version ' + APP_VERSION + '</div>' +
+    '<p>View exported WhatsApp group chats offline, in your browser.</p>' +
+    '<p class="priv">🔒 Nothing is uploaded. Your chats stay on this device.</p>' +
+    '<div class="ab-links">' +
+      xlink(REPO_URL, '⭐ Star on GitHub') +
+      xlink(REPO_URL + '/issues/new', '🐞 Report a bug') +
+      xlink('https://github.com/me-RK', '👨‍💻 More projects') +
+      xlink(REPO_URL + '/blob/main/LICENSE', '📄 MIT license') +
+      '<button type="button" id="abShare">📤 Share this app</button>' +
+    '</div>' +
+    '<input class="ab-url" id="abUrl" readonly value="' + PUBLIC_URL + '" aria-label="App link">' +
+    '<div class="ab-na">Made by Rithik Krisna · Not affiliated with WhatsApp or Meta.</div></div>',
+    function (r) {
+      r.querySelector('#abShare').addEventListener('click', function () { shareApp(); });
+    });
+}
+function closeSheetThen(fn) { // close the open sheet through history, then run fn (avoids racing history.back)
+  if (!$('sheet').classList.contains('on')) { fn(); return; }
+  window.addEventListener('popstate', function () { setTimeout(fn, 0); }, { once: true });
+  closeSheet();
+}
+function shareApp() {
+  var data = { title: 'Chat Export Viewer', text: 'View WhatsApp chat exports offline. Nothing is uploaded.', url: PUBLIC_URL };
+  if (navigator.share) {
+    navigator.share(data).then(function () { closeSheetThen(function () {}); }, function (e) { if (!e || e.name !== 'AbortError') copyAppLink(); });
+    return;
+  }
+  copyAppLink();
+}
+function copyAppLink() {
+  var ok = function () { toast('Link copied: ' + PUBLIC_URL); closeSheetThen(function () {}); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PUBLIC_URL).then(ok, showAppLink);
+  else showAppLink();
+}
+function showAppLink() {
+  toast('Copy this link: ' + PUBLIC_URL, 6000);
+  aboutAppSheet(); // replaces the open sheet in place (no new history entry) or opens About
+  var i = $('abUrl');
+  if (i) { i.style.display = 'block'; try { i.focus(); i.select(); } catch (e) {} }
+}
+$('aboutLink').addEventListener('click', aboutAppSheet);
 
 /* ---------- boot ---------- */
 window.addEventListener('pagehide', revokeUrls);

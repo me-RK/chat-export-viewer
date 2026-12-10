@@ -29,8 +29,11 @@ def art(scale, rounded):
     return im
 
 def save(im, size, name): im.resize((size, size), Image.LANCZOS).save(OUT / name, optimize=True)
-any_ = art(0.62, True)
-save(any_, 192, 'icon-192.png'); save(any_, 512, 'icon-512.png')
-save(art(0.50, False), 512, 'icon-maskable-512.png')      # full-bleed, motif inside the 80% safe zone
-flat = art(0.58, False).convert('RGB'); flat.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
-print('icons written to', OUT)
+def main():
+    any_ = art(0.62, True)
+    save(any_, 192, 'icon-192.png'); save(any_, 512, 'icon-512.png')
+    save(art(0.50, False), 512, 'icon-maskable-512.png')      # full-bleed, motif inside the 80% safe zone
+    flat = art(0.58, False).convert('RGB'); flat.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
+
+if __name__ == '__main__':
+    main()

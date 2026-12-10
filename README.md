@@ -4,7 +4,7 @@
 
 **View your exported WhatsApp chats like in the app – offline, in your browser, nothing uploaded.**
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](#-version-history)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](#-version-history)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![HTML5](https://img.shields.io/badge/HTML5-single%20file-orange.svg)](chat-export-viewer.html)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-yellow.svg)](src/)
@@ -233,6 +233,7 @@ tools/build.py            ← inlines src/ + fflate into chat-export-viewer.html
 tests/parser.test.js      ← parser tests (synthetic data only)
 examples/                 ← made-up demo exports
 docs/screenshots/         ← screenshots of the demo exports
+docs/og-image.png         ← link-preview image (made with tools/make_og_image.py)
 ```
 
 Build and test:
@@ -269,6 +270,14 @@ WhatsApp is a trademark of WhatsApp LLC / Meta Platforms, Inc. It is used here o
 **Rithik Krisna M** ([@me-RK](https://github.com/me-RK))
 
 ## 📜 Version History
+
+- **v1.2.0** (2026):
+  ```
+  ℹ️ Small "About" screen (menu or the "Made by Rithik Krisna" line): version, GitHub, bug report, license
+  📤 "Share this app" in the menu – shares the public link only, never your chats
+  🔗 Link preview (Open Graph / Twitter card) when the app link is shared
+  👣 Small "Made by Rithik Krisna · GitHub" line at the bottom of the chat list
+  ```
 
 - **v1.1.0** (2026):
   ```

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Chat Export Viewer v1.1.0 - view exported WhatsApp chats locally in your browser. MIT License (c) 2026 Rithik Krisna M. Includes fflate (MIT). -->
+<!-- Chat Export Viewer v1.2.0 - view exported WhatsApp chats locally in your browser. MIT License (c) 2026 Rithik Krisna M. Includes fflate (MIT). -->
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
@@ -18,6 +18,22 @@
 <meta name="description" content="Chat Export Viewer: view exported WhatsApp group chats (.zip / .txt with media) locally in your browser. Search, filters, stats. Nothing is uploaded.">
 <meta name="application-name" content="Chat Export Viewer">
 <meta name="apple-mobile-web-app-title" content="Chat Export Viewer">
+<link rel="canonical" href="https://me-rk.github.io/chat-export-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat Export Viewer">
+<meta property="og:title" content="Chat Export Viewer – view WhatsApp chat exports offline">
+<meta property="og:description" content="View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta property="og:url" content="https://me-rk.github.io/chat-export-viewer/">
+<meta property="og:image" content="https://me-rk.github.io/chat-export-viewer/docs/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chat Export Viewer logo with the text: View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chat Export Viewer – view WhatsApp chat exports offline">
+<meta name="twitter:description" content="View WhatsApp chat exports offline. Nothing is uploaded.">
+<meta name="twitter:image" content="https://me-rk.github.io/chat-export-viewer/docs/og-image.png">
+<meta name="twitter:image:alt" content="Chat Export Viewer logo with the text: View WhatsApp chat exports offline. Nothing is uploaded.">
 <style>
 :root{--accent:#00a884;--bg:#0b141a;--panel:#111b21;--head:#202c33;--line:#222d34;--them:#202c33;--me:#005c4b;--txt:#e9edef;--sub:#8696a0;--sys:#182229;--hover:#2a3942;--mark:#ffd27966;--chat:#0b141a;--pat:rgba(255,255,255,.035);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 [data-theme=light]{--bg:#f0f2f5;--panel:#fff;--head:#f0f2f5;--line:#e9edef;--them:#fff;--me:#d9fdd3;--txt:#111b21;--sub:#667781;--sys:#ffffffee;--hover:#f5f6f6;--mark:#ffe08a;--chat:#efeae2;--pat:rgba(0,0,0,.04)}
@@ -181,6 +197,21 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 #installBar.on{display:flex}
 #installBar span{flex:1;min-width:0}
 #installBar .btn{min-height:36px;padding:6px 14px}
+#madeBy{flex:none;text-align:center;font-size:12px;line-height:1.3;color:var(--sub);padding:7px 10px calc(7px + var(--sab));border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#madeBy a,#madeBy button{color:var(--sub);text-decoration:none;font:inherit}
+#madeBy button{text-decoration:underline}
+#madeBy a:hover,#madeBy button:hover{color:var(--accent)}
+.about{text-align:center}
+.about .ab-ic{width:52px;height:52px;border-radius:14px;margin:2px auto 8px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.about .ab-ic svg{width:30px;height:30px;fill:#fff}
+.about h4{margin:0;font-size:19px}
+.about .ver{color:var(--sub);font-size:13px}
+.about p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.about .priv{font-size:13px}
+.about .ab-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 4px}
+.about .ab-links a,.about .ab-links button{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:18px;border:1px solid var(--line);background:var(--head);color:var(--txt);font-size:13.5px;text-decoration:none}
+.about .ab-na{font-size:12px;color:var(--sub);margin-top:10px}
+.about .ab-url{display:none;margin-top:8px;width:100%;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);text-align:center}
 .suggest{background:var(--head);padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .suggest span{flex:1;min-width:160px}
 .hidden{display:none!important}
@@ -218,6 +249,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <div id="installBar"><span id="installTxt"></span><button class="btn sm" id="installBtn">Install</button><button class="ib" id="installX" aria-label="Dismiss" title="Dismiss"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="srch" id="gsWrap"><input id="gs" type="search" placeholder="Search groups and all messages" autocomplete="off" enterkeyhint="search"></div>
     <div id="groups"></div>
+    <footer id="madeBy">Made by <button type="button" id="aboutLink">Rithik Krisna</button> · <a href="https://github.com/me-RK/chat-export-viewer" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
   </aside>
   <main id="chat">
     <div id="nochat">
@@ -1014,7 +1046,9 @@ $('listMenu').addEventListener('click', function () {
     ['📊', 'Stats for all chats', allStats],
     ['🗄️', 'Manage stored chats', manageSheet],
     ['🌓', 'Switch light / dark', function () { toggleTheme(); closeSheet(); }],
-    ['🔒', 'Privacy & help', aboutSheet]
+    ['🔒', 'Privacy & help', aboutSheet],
+    ['📤', 'Share this app', shareApp],
+    ['ℹ️', 'About', aboutAppSheet]
   ]);
 });
 $('chatMenu').addEventListener('click', function () {
@@ -1173,6 +1207,57 @@ function aboutSheet() {
 }
 function toggleTheme() { var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; try { localStorage.setItem('cev-theme', t); } catch (e) {} document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f0f2f5' : '#202c33'; }
 try { if (localStorage.getItem('cev-theme') === 'light') toggleTheme(); } catch (e) {}
+
+
+/* ---------- about + share this app (no chat data is ever shared) ---------- */
+var APP_VERSION = '1.2.0';
+var PUBLIC_URL = 'https://me-rk.github.io/chat-export-viewer/';
+var REPO_URL = 'https://github.com/me-RK/chat-export-viewer';
+function xlink(href, text) { return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'; }
+function aboutAppSheet() {
+  openSheet('About',
+    '<div class="about"><div class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></div>' +
+    '<h4>Chat Export Viewer</h4><div class="ver">Version ' + APP_VERSION + '</div>' +
+    '<p>View exported WhatsApp group chats offline, in your browser.</p>' +
+    '<p class="priv">🔒 Nothing is uploaded. Your chats stay on this device.</p>' +
+    '<div class="ab-links">' +
+      xlink(REPO_URL, '⭐ Star on GitHub') +
+      xlink(REPO_URL + '/issues/new', '🐞 Report a bug') +
+      xlink('https://github.com/me-RK', '👨‍💻 More projects') +
+      xlink(REPO_URL + '/blob/main/LICENSE', '📄 MIT license') +
+      '<button type="button" id="abShare">📤 Share this app</button>' +
+    '</div>' +
+    '<input class="ab-url" id="abUrl" readonly value="' + PUBLIC_URL + '" aria-label="App link">' +
+    '<div class="ab-na">Made by Rithik Krisna · Not affiliated with WhatsApp or Meta.</div></div>',
+    function (r) {
+      r.querySelector('#abShare').addEventListener('click', function () { shareApp(); });
+    });
+}
+function closeSheetThen(fn) { // close the open sheet through history, then run fn (avoids racing history.back)
+  if (!$('sheet').classList.contains('on')) { fn(); return; }
+  window.addEventListener('popstate', function () { setTimeout(fn, 0); }, { once: true });
+  closeSheet();
+}
+function shareApp() {
+  var data = { title: 'Chat Export Viewer', text: 'View WhatsApp chat exports offline. Nothing is uploaded.', url: PUBLIC_URL };
+  if (navigator.share) {
+    navigator.share(data).then(function () { closeSheetThen(function () {}); }, function (e) { if (!e || e.name !== 'AbortError') copyAppLink(); });
+    return;
+  }
+  copyAppLink();
+}
+function copyAppLink() {
+  var ok = function () { toast('Link copied: ' + PUBLIC_URL); closeSheetThen(function () {}); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PUBLIC_URL).then(ok, showAppLink);
+  else showAppLink();
+}
+function showAppLink() {
+  toast('Copy this link: ' + PUBLIC_URL, 6000);
+  aboutAppSheet(); // replaces the open sheet in place (no new history entry) or opens About
+  var i = $('abUrl');
+  if (i) { i.style.display = 'block'; try { i.focus(); i.select(); } catch (e) {} }
+}
+$('aboutLink').addEventListener('click', aboutAppSheet);
 
 /* ---------- boot ---------- */
 window.addEventListener('pagehide', revokeUrls);

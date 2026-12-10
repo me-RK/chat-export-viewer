@@ -2,7 +2,7 @@
  * Only caches the app's own static files from this site. It never touches your chats:
  * chat files are read in the page from file pickers / blob: URLs, which never reach this worker. */
 'use strict';
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 var CACHE = 'cev-shell-v' + VERSION;
 var SCOPE = self.registration.scope; // e.g. https://me-rk.github.io/chat-export-viewer/
 var SHELL = ['./', './index.html', './chat-export-viewer.html', './manifest.webmanifest',
